@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Hub | Apex & Wake County</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #238c7b; --bg: #fdfbf7; --foreground: #1a2c32; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--foreground); scroll-behavior: smooth; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .resource-card { background: white; border: 1px solid #e5e7eb; border-radius: 1.25rem; padding: 1.5rem; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .resource-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.05); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center sticky top-0 bg-[#fdfbf7]/90 backdrop-blur-md z-50">
+        <div class="flex items-center gap-3 font-bold text-xl text-[#238c7b] cursor-pointer" onclick="showPage('home')">
+            <div class="w-9 h-9 bg-[#238c7b] rounded-full flex items-center justify-center text-white text-xs shadow-sm">CH</div>
+            <span class="tracking-tight font-display">Community Hub</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+            <span class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('home')">Home</span>
+            <span class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('directory')">Directory</span>
+            <span class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('submit')">Suggest a Resource</span>
+            <span class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('reference')">Reference</span>
+        </div>
+    </nav>
+
+    <div id="home-page" class="page-content">
+        <header class="max-w-7xl mx-auto px-8 py-20 text-center">
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">Find help in <span class="text-[#238c7b]">Apex & Wake County</span></h1>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto mb-10">Direct access to local organizations providing food, housing, healthcare, and essential community support.</p>
+            <div class="flex justify-center gap-4">
+                <button onclick="showPage('directory')" class="bg-[#238c7b] text-white px-10 py-4 rounded-2xl font-bold shadow-xl hover:bg-[#1a6d5f] transition-all">Browse Directory</button>
+            </div>
+        </header>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-8 mb-24">
+            <div class="bg-white p-8 rounded-[2rem] border border-slate-100 text-center shadow-sm">
+                <p class="text-4xl font-bold text-[#238c7b] mb-1">25</p>
+                <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Resources</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] border border-slate-100 text-center shadow-sm">
+                <p class="text-4xl font-bold text-[#238c7b] mb-1">9</p>
+                <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Categories</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] border border-slate-100 text-center shadow-sm">
+                <p class="text-4xl font-bold text-[#238c7b] mb-1">100%</p>
+                <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Free Info</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] border border-slate-100 text-center shadow-sm">
+                <p class="text-4xl font-bold text-[#238c7b] mb-1">Local</p>
+                <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Apex Focus</p>
+            </div>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-8 mb-24">
+            <h2 class="text-center font-display text-4xl font-bold mb-12">Community Spotlights</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm transition hover:shadow-md">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=600" class="w-full h-52 object-cover" alt="Food Assistance">
+                    <div class="p-8">
+                        <span class="text-[10px] font-bold text-[#238c7b] uppercase tracking-widest">Featured: Food</span>
+                        <h3 class="font-bold text-2xl mt-2">White Oak Foundation</h3>
+                        <p class="text-slate-500 text-sm mt-3">Providing essential grocery support and financial assistance to Apex families.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm transition hover:shadow-md">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=600" class="w-full h-52 object-cover" alt="Mental Health">
+                    <div class="p-8">
+                        <span class="text-[10px] font-bold text-[#238c7b] uppercase tracking-widest">Featured: Wellness</span>
+                        <h3 class="font-bold text-2xl mt-2">Triangle Family Services</h3>
+                        <p class="text-slate-500 text-sm mt-3">Building a stronger community through family safety and mental health stability.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm transition hover:shadow-md">
+                    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&q=80&w=600" class="w-full h-52 object-cover" alt="Youth Development">
+                    <div class="p-8">
+                        <span class="text-[10px] font-bold text-[#238c7b] uppercase tracking-widest">Featured: Youth</span>
+                        <h3 class="font-bold text-2xl mt-2">Capital Area Youth</h3>
+                        <p class="text-slate-500 text-sm mt-3">Empowering the next generation with workforce training and career programs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-8 mb-24 text-center">
+            <h2 class="font-display text-3xl font-bold mb-10">Browse by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div onclick="filterByCategory('Food Assistance')" class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-[#238c7b] cursor-pointer transition shadow-sm">
+                    <div class="mx-auto w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl mb-4">🍎</div>
+                    <p class="font-bold text-slate-700">Food Help</p>
+                </div>
+                <div onclick="filterByCategory('Mental Health')" class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-[#238c7b] cursor-pointer transition shadow-sm">
+                    <div class="mx-auto w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-2xl mb-4">🧠</div>
+                    <p class="font-bold text-slate-700">Mental Health</p>
+                </div>
+                <div onclick="filterByCategory('Housing')" class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-[#238c7b] cursor-pointer transition shadow-sm">
+                    <div class="mx-auto w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl mb-4">🏠</div>
+                    <p class="font-bold text-slate-700">Housing</p>
+                </div>
+                <div onclick="filterByCategory('Healthcare')" class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-[#238c7b] cursor-pointer transition shadow-sm">
+                    <div class="mx-auto w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center text-2xl mb-4">⚕️</div>
+                    <p class="font-bold text-slate-700">Healthcare</p>
+                </div>
+                <div onclick="filterByCategory('Youth Programs')" class="bg-white p-8 rounded-3xl border border-slate-100 hover:border-[#238c7b] cursor-pointer transition shadow-sm">
+                    <div class="mx-auto w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-2xl mb-4">🎒</div>
+                    <p class="font-bold text-slate-700">Youth</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-8 mb-32 text-center">
+            <div class="bg-[#238c7b] text-white p-16 rounded-[3rem] shadow-2xl relative overflow-hidden">
+                <h2 class="font-display text-4xl font-bold mb-6">Know a resource we're missing?</h2>
+                <p class="mb-10 text-lg opacity-90">Our directory is community-powered. Help us reach more neighbors.</p>
+                <button onclick="showPage('submit')" class="bg-white text-[#238c7b] px-12 py-5 rounded-2xl font-bold text-lg hover:scale-105 transition-transform">Suggest a Resource</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="directory-page" class="page-content hidden">
+        <div class="max-w-7xl mx-auto px-8 py-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h1 class="font-display text-5xl font-bold mb-4">Resource Directory</h1>
+                    <p class="text-slate-500 text-lg italic">Showing all community organizations</p>
+                </div>
+                <select id="categorySelect" onchange="filterResources()" class="p-5 rounded-2xl border border-slate-200 bg-white font-semibold text-slate-600 outline-none focus:ring-2 focus:ring-[#238c7b]">
+                    <option value="all">All Categories</option>
+                    <option value="Food Assistance">Food Assistance</option>
+                    <option value="Mental Health">Mental Health</option>
+                    <option value="Housing">Housing</option>
+                    <option value="Youth Programs">Youth Programs</option>
+                    <option value="Education">Education</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Employment">Employment</option>
+                    <option value="Legal Aid">Legal Aid</option>
+                    <option value="Senior Services">Senior Services</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search by name, service, or keyword..." 
+                class="w-full p-6 rounded-3xl border border-slate-200 mb-12 shadow-sm outline-none focus:ring-2 focus:ring-[#238c7b] text-xl">
+
+            <div id="resourceGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </div>
+
+    <div id="submit-page" class="page-content hidden">
+        <div class="max-w-4xl mx-auto px-8 py-20">
+            <div class="bg-white p-16 rounded-[3rem] border border-slate-100 shadow-2xl">
+                <h2 class="font-display text-4xl font-bold mb-4">Suggest a Resource</h2>
+                <p class="text-slate-500 mb-12 text-lg">Help us expand our list of local services in Apex and Wake County.</p>
+                <form class="space-y-8" onsubmit="event.preventDefault(); alert('Submission received!');">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <input type="text" placeholder="Organization Name" class="w-full p-5 rounded-xl border bg-slate-50" required>
+                        <select class="w-full p-5 rounded-xl border bg-slate-50">
+                            <option>Food Assistance</option><option>Mental Health</option><option>Housing</option><option>Healthcare</option><option>Other</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Describe the services..." class="w-full p-5 rounded-xl border bg-slate-50 h-48"></textarea>
+                    <button type="submit" class="w-full bg-[#238c7b] text-white py-6 rounded-2xl font-bold text-xl shadow-lg">Submit Resource</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="reference-page" class="page-content hidden">
+        <div class="max-w-5xl mx-auto px-8 py-16">
+            <h1 class="font-display text-5xl font-bold mb-16">Reference & Documentation</h1>
+            
+            <div class="space-y-20">
+                <section>
+                    <h2 class="text-3xl font-bold mb-8 flex items-center gap-3"><span class="w-8 h-8 bg-[#238c7b] text-white rounded-full flex items-center justify-center text-sm">1</span> Sources & Research</h2>
+                    <div class="bg-white border border-slate-100 rounded-[2rem] p-10 shadow-sm leading-relaxed text-slate-600">
+                        <p class="mb-4">Data was compiled through secondary research of municipal health records and local non-profit directories.</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Wake County Health & Human Services Database (2025-2026)</li>
+                            <li>Town of Apex Community Resource Guide</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-3xl font-bold mb-8 flex items-center gap-3"><span class="w-8 h-8 bg-[#238c7b] text-white rounded-full flex items-center justify-center text-sm">2</span> Project Work Log</h2>
+                    <div class="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm overflow-x-auto text-sm">
+                        <table class="w-full text-left">
+                            <thead class="border-b text-slate-400">
+                                <tr><th class="py-4 px-4">Date</th><th class="py-4 px-4">Task</th><th class="py-4 px-4">Time</th><th class="py-4 px-4">Team</th></tr>
+                            </thead>
+                            <tbody class="text-slate-700">
+                                <tr class="border-b"><td>02/21/26</td><td>Topic Deciding</td><td>3 hrs</td><td>AG, SK, AS</td></tr>
+                                <tr class="border-b"><td>03/01/26</td><td>Code Figuration</td><td>5 hrs</td><td>SK, AG</td></tr>
+                                <tr class="border-b"><td>03/07/26</td><td>Code Website</td><td>4 hrs</td><td>SK, AS</td></tr>
+                                <tr class="border-b"><td>03/08/26</td><td>Update Homepage</td><td>3 hrs</td><td>SK, AG, AS</td></tr>
+                                <tr class="border-b"><td>03/14/26</td><td>Fixed Broken Links</td><td>5 hrs</td><td>AG, AS</td></tr>
+                                <tr><td>03/21/26</td><td>Update meeting/Refactoring</td><td>2 hrs</td><td>AS, AG, SK</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6">
+                        <a href="Worklog.pdf" download class="inline-block bg-slate-100 text-slate-700 px-6 py-3 rounded-xl font-bold text-sm">Download Worklog.pdf</a>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-3xl font-bold mb-8 flex items-center gap-3"><span class="w-8 h-8 bg-[#238c7b] text-white rounded-full flex items-center justify-center text-sm">3</span> Copyright & Framework</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-10 rounded-[2rem] border border-slate-100 shadow-sm">
+                            <h4 class="font-bold text-xl mb-4">Framework Statement</h4>
+                            <p class="text-slate-500 text-sm italic">"This site utilizes Tailwind CSS for a utility-first design approach and responsive layout architecture."</p>
+                        </div>
+                        <div class="bg-white p-10 rounded-[2rem] border border-slate-100 shadow-sm">
+                            <h4 class="font-bold text-xl mb-4">Student Copyright Checklist</h4>
+                            <a href="Student Copyright Checklist.pdf" download class="inline-block bg-[#238c7b] text-white px-6 py-3 rounded-xl font-bold text-sm">Download Checklist.pdf</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-100 py-20">
+        <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-3 gap-16">
+            <div>
+                <h4 class="font-bold mb-6 text-[#238c7b]">Community Hub</h4>
+                <p class="text-slate-400 text-sm">Connecting neighbors with resources across Wake County.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-8 text-slate-800">Explore</h4>
+                <ul class="text-slate-500 text-sm space-y-4">
+                    <li class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('home')">Home</li>
+                    <li class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('directory')">Directory</li>
+                    <li class="cursor-pointer hover:text-[#238c7b]" onclick="showPage('reference')">Reference</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-8 text-slate-800">Get Involved</h4>
+                <p class="text-slate-500 text-sm mb-6">Suggest a correction or join our team.</p>
+                <button onclick="showPage('submit')" class="text-[#238c7b] font-bold text-sm">Contact Us →</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const resources = [
+            { name: "White Oak Foundation ⭐", category: "Food Assistance", website: "wofnc.org", desc: "Local food pantry and financial crisis assistance for families in Apex." },
+            { name: "Food Bank of C&E NC", category: "Food Assistance", website: "foodbankcenc.org", desc: "Regional hub providing bulk food distribution to community pantries." },
+            { name: "Urban Ministries", category: "Food Assistance", website: "urbanmin.org", desc: "Provides crisis food programs and free pharmacy services." },
+            { name: "Dorcas Ministries", category: "Food Assistance", website: "dorcasministries.org", desc: "Cary-based outreach offering food and financial help." },
+            { name: "Triangle Family Services ⭐", category: "Mental Health", website: "tfsnc.org", desc: "Focuses on safety, financial stability, and mental health services." },
+            { name: "NAMI Wake County", category: "Mental Health", website: "nami-wake.org", desc: "Support, education, and advocacy for mental health conditions." },
+            { name: "Healing Transitions", category: "Mental Health", website: "healingtransitions.org", desc: "Recovery programs for homelessness and substance use." },
+            { name: "Resources for Seniors", category: "Senior Services", website: "resourcesforseniors.org", desc: "Connecting elders with resources for independent living." },
+            { name: "Oak City Cares", category: "Housing", website: "oakcitycares.org", desc: "Multi-service center for people experiencing homelessness." },
+            { name: "Wake County Housing Authority", category: "Housing", website: "wakecountyha.org", desc: "Administers section 8 vouchers and affordable housing." },
+            { name: "Passage Home", category: "Housing", website: "passagehome.org", desc: "Ending poverty through permanent housing solutions." },
+            { name: "Legal Aid of NC – Raleigh", category: "Legal Aid", website: "legalaidnc.org", desc: "Free civil legal help to low-income residents." },
+            { name: "StepUp Ministry", category: "Employment", website: "stepupministry.org", desc: "Job training and life-skills classes for stable work." },
+            { name: "Wake County Employment", category: "Employment", website: "wake.gov", desc: "County portal for job search assistance." },
+            { name: "Capital Area Youth ⭐", category: "Youth Programs", website: "edsi.com", desc: "Workforce development for young adults ages 16-24." },
+            { name: "Kraft Family YMCA – Apex", category: "Youth Programs", website: "ymcatriangle.org", desc: "Local programs for youth sports and education." },
+            { name: "Prevent Child Abuse NC", category: "Youth Programs", website: "preventchildabusenc.org", desc: "Educational services and support for families." },
+            { name: "CIS of Wake County", category: "Education", website: "ciswake.org", desc: "Helping students stay in school and succeed." },
+            { name: "Wake County SmartStart", category: "Education", website: "wakesmartstart.org", desc: "Early childhood education focus." },
+            { name: "WakeMed Cary Hospital", category: "Healthcare", website: "wakemed.org", desc: "Full-service community hospital serving Apex." },
+            { name: "Wake Public Health Center", category: "Healthcare", website: "wake.gov", desc: "Clinic services, immunizations, and health resources." },
+            { name: "Transitions LifeCare", category: "Healthcare", website: "transitionslifecare.org", desc: "Hospice and specialized palliative care." },
+            { name: "InterAct of Wake County", category: "Other", website: "interactofwake.org", desc: "Services for survivors of domestic violence." },
+            { name: "Catholic Charities", category: "Other", website: "catholiccharitiesraleigh.org", desc: "Emergency assistance and disaster relief." },
+            { name: "Raleigh Rescue Mission", category: "Other", website: "raleighrescue.org", desc: "Addressing homelessness through recovery." }
+        ];
+
+        function showPage(id) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById(id + '-page').classList.remove('hidden');
+            window.scrollTo(0,0);
+            if(id === 'directory') renderResources(resources);
+        }
+
+        function renderResources(data) {
+            const grid = document.getElementById('resourceGrid');
+            grid.innerHTML = data.map(r => `
+                <div class="resource-card">
+                    <div>
+                        <span class="text-[10px] font-bold text-[#238c7b] bg-teal-50 px-2 py-1 rounded uppercase">${r.category}</span>
+                        <h3 class="font-display text-2xl font-bold mt-4 mb-3 text-slate-800">${r.name}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">${r.desc}</p>
+                    </div>
+                    <a href="https://${r.website}" target="_blank" class="text-[#238c7b] font-bold text-sm">Visit Website →</a>
+                </div>
+            `).join('');
+        }
+
+        function filterByCategory(cat) {
+            showPage('directory');
+            document.getElementById('categorySelect').value = cat;
+            filterResources();
+        }
+
+        function filterResources() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categorySelect').value;
+            const filtered = resources.filter(r => {
+                const matchesSearch = r.name.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query);
+                const matchesCat = category === 'all' || r.category === category;
+                return matchesSearch && matchesCat;
+            });
+            renderResources(filtered);
+        }
+
+        showPage('home');
+    </script>
+</body>
+</html>
